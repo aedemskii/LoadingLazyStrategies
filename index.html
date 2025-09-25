@@ -1,91 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image Loading Strategies Demo</title>
-  <!-- Тяжелый ресурс -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css">
-  <script src="index.tsx" type="module" defer></script>
-<link rel="stylesheet" href="/index.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Loading Strategies Demo</title>
+    <!-- Тяжелый ресурс -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <script src="index.tsx" type="module" defer></script>
+    <script src="loading-tracker.tsx" type="module" defer></script>
+    <link rel="stylesheet" href="/index.css">
+  </head>
 
-  <header class="container text-center my-5">
-    <h1>Image Loading Strategies</h1>
-    <p class="lead">Демонстрация различных способов загрузки изображений на странице.</p>
-  </header>
+  <body>
+    <header class="container text-center my-5">
+      <h1>Image Loading Strategies</h1>
+      <p class="lead">Демонстрация различных способов загрузки изображений на странице.</p>
+    </header>
 
-  <main class="container">
+    <main class="container">
 
-    <!-- Секция 1: Жадная загрузка -->
-    <section class="my-5 p-4 rounded shadow-sm">
-      <h2>1. Жадная загрузка (по умолчанию)</h2>
+      <!-- Секция 1: Жадная загрузка -->
+      <section class="my-5 p-4 rounded shadow-sm">
+        <h2>1. Жадная загрузка (по умолчанию)</h2>
 
-      <div class="image-container" data-image-id="eager-1">
-        <div class="status">Waiting...</div>
-        <img src="./my-images/1.jpg" width="800" height="400">
-      </div>
-    </section>
-
-    <!-- Секция 2: "Шакальная" картинка -->
-    <section class="my-5 p-4 rounded shadow-sm">
-        <h2>2. "Шакальная" картинка</h2>
-
-        <div class="image-container placeholder-container" data-image-id="blurry-1" data-full-src="./my-images/9.jpg">
-            <div class="status">Waiting for full image...</div>
-            <img class="placeholder-img" src="./my-images/9.jpg" width="800" height="400">
+        <div class="image-container" data-image-id="eager-1">
+          <div class="status">Waiting...</div>
+          <img src="./my-images/1.jpg" width="800" height="400">
         </div>
-    </section>
+      </section>
+
+      <!-- Секция 2: "Шакальная" картинка -->
+      <section class="my-5 p-4 rounded shadow-sm">
+          <h2>2. "Шакальная" картинка</h2>
+
+          <div class="image-container placeholder-container" data-image-id="blurry-1" data-full-src="./my-images/9.jpg">
+              <div class="status">Waiting for full image...</div>
+              <img class="placeholder-img" src="./my-images/9.jpg" width="800" height="400">
+          </div>
+      </section>
 
 
-    <div class="spacer">
-        <h3 class="text-center p-5">⬇️ Скролл вниз, чтобы увидеть следующую секцию ⬇️</h3>
+      <div class="spacer">
+          <h3 class="text-center p-5">⬇️ Скролл вниз, чтобы увидеть следующую секцию ⬇️</h3>
+      </div>
+
+      <!-- Секция 3: Нативная ленивая загрузка -->
+      <section class="my-5 p-4 rounded shadow-sm">
+        <h2>3. Нативная ленивая загрузка</h2>
+
+        <div class="image-container" data-image-id="native-lazy-1">
+          <div class="status">Waiting...</div>
+          <img loading="lazy" src="./my-images/3.jpg" width="800" height="400">
+        </div>
+
+        <div class="image-container mt-4" data-image-id="native-lazy-2">
+          <div class="status">Waiting...</div>
+          <img loading="lazy" src="./my-images/4.jpg" width="800" height="400">
+        </div>
+      </section>
+
+      <!-- Секция 4: Ленивая загрузка с Intersection Observer -->
+      <section class="my-5 p-4 rounded shadow-sm">
+        <h2>4. Ленивая загрузка с Intersection Observer</h2>
+
+        <div class="image-container" data-image-id="observer-lazy-1">
+          <div class="status">Waiting...</div>
+          <img data-src="./my-images/5.jpg" width="800" height="400">
+        </div>
+
+        <div class="image-container mt-4" data-image-id="observer-lazy-2">
+          <div class="status">Waiting...</div>
+          <img data-src="./my-images/6.jpg" width="800" height="400">
+        </div>
+      </section>
+
+      <!-- Секция 5: "Шакальная" картинка + Intersection Observer -->
+      <section class="my-5 p-4 rounded shadow-sm">
+          <h2>2. "Шакальная" картинка + Intersection Observer</h2>
+
+          <div class="image-container placeholder-container-2" data-image-id="observer-blurry" data-full-src="./my-images/8.jpg">
+              <div class="status">Waiting for full image...</div>
+              <img class="placeholder-img" src="./my-images/8.jpg" width="800" height="400">
+          </div>
+      </section>
+
+    </main>
+
+    <div id="loading-log-container">
+      <h4>Loading Events</h4>
+      <pre id="loading-log"></pre>
     </div>
-
-    <!-- Секция 3: Нативная ленивая загрузка -->
-    <section class="my-5 p-4 rounded shadow-sm">
-      <h2>3. Нативная ленивая загрузка</h2>
-
-      <div class="image-container" data-image-id="native-lazy-1">
-        <div class="status">Waiting...</div>
-        <img loading="lazy" src="./my-images/3.jpg" width="800" height="400">
-      </div>
-
-      <div class="image-container mt-4" data-image-id="native-lazy-2">
-        <div class="status">Waiting...</div>
-        <img loading="lazy" src="./my-images/4.jpg" width="800" height="400">
-      </div>
-    </section>
-
-    <!-- Секция 4: Ленивая загрузка с Intersection Observer -->
-    <section class="my-5 p-4 rounded shadow-sm">
-      <h2>4. Ленивая загрузка с Intersection Observer</h2>
-
-      <div class="image-container" data-image-id="observer-lazy-1">
-        <div class="status">Waiting...</div>
-        <img data-src="./my-images/5.jpg" width="800" height="400">
-      </div>
-
-      <div class="image-container mt-4" data-image-id="observer-lazy-2">
-        <div class="status">Waiting...</div>
-        <img data-src="./my-images/6.jpg" width="800" height="400">
-      </div>
-    </section>
-
-    <!-- Секция 5: "Шакальная" картинка + Intersection Observer -->
-    <section class="my-5 p-4 rounded shadow-sm">
-        <h2>2. "Шакальная" картинка + Intersection Observer</h2>
-
-        <div class="image-container placeholder-container-2" data-image-id="observer-blurry" data-full-src="./my-images/8.jpg">
-            <div class="status">Waiting for full image...</div>
-            <img class="placeholder-img" src="./my-images/8.jpg" width="800" height="400">
-        </div>
-    </section>
-
-  </main>
-
-<script type="module" src="/index.tsx"></script>
-</body>
+  </body>
 </html>
